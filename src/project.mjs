@@ -137,7 +137,7 @@ export function project(state, history=[], events=[]) {
         details.push(kg(g))
         break
     }
-    if (at) timeline.push({at,text:[label,...details].join(' ')})
+    if (at) timeline.push({at,text:details.length ? label+' '+details.join(' · ') : label})
     if (!['revised','opened'].includes(type)) status=label
   }
   // Delivery and pickup can describe the same goods. A hold, payment or release

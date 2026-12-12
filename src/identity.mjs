@@ -21,7 +21,7 @@ export function issueDesk(dir,mode) {
     return token
   } finally {db.close()}
 }
-export function identity(db,mode,onRevoke) {
+export function identity(db,mode,onRevoke,attempts=new Map()) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users(
       user_id TEXT PRIMARY KEY, org TEXT NOT NULL, name TEXT NOT NULL, login TEXT UNIQUE,
@@ -34,7 +34,7 @@ export function identity(db,mode,onRevoke) {
   db.prepare("INSERT OR IGNORE INTO users(user_id,org,name,role) VALUES(?,?,?,'operator')")
     .run(randomUUID(),randomUUID(),'Local operator')
   const cookie='packpay_'+mode
-  const attempts=new Map()
+  const secure=mode==='cloud'?'; Secure':''
   function lookup(digest) {
     const user=db.prepare(`SELECT u.user_id userId,u.org orgId,u.name,u.role FROM users u
       JOIN sessions s ON u.user_id=s.user_id WHERE s.digest=? AND s.expires>?`).get(digest,Date.now())
@@ -48,7 +48,7 @@ export function identity(db,mode,onRevoke) {
   function signOut(res,digest) {
     db.prepare('DELETE FROM sessions WHERE digest=? OR expires<=?').run(digest,Date.now())
     onRevoke(digest)
-    res.setHeader('Set-Cookie',cookie+'=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax')
+    res.setHeader('Set-Cookie',cookie+'=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax'+secure)
   }
   async function login(kind,body,res,digest) {
     let userId
@@ -80,7 +80,7 @@ export function identity(db,mode,onRevoke) {
     signOut(res,digest)
     const token=randomToken()
     db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(hash(token),userId,Date.now()+8*3600000)
-    res.setHeader('Set-Cookie',cookie+'='+token+'; Max-Age=28800; Path=/; HttpOnly; SameSite=Lax')
+    res.setHeader('Set-Cookie',cookie+'='+token+'; Max-Age=28800; Path=/; HttpOnly; SameSite=Lax'+secure)
     return lookup(hash(token))
   }
   return {from,lookup,login,signOut}

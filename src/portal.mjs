@@ -14,21 +14,25 @@ export function portal({app,options,bytes,enqueue}) {
     }
   }
   const auth=identity(app.db.db,mode,revoke)
+  function live(client) {
+    const active=auth.lookup(client.digest)
+    return active && active.orgId===client.user.orgId && active.userId===client.user.userId && active.role===client.user.role
+  }
   const track=tracker(app.db,(org,userId)=>{
     for(const [res,client] of streams) {
       if(client.channel!=='orders' || org!==client.user.orgId || userId!==client.user.userId) continue
-      if(!auth.lookup(client.digest)) revoke(client.digest)
+      if(!live(client)) revoke(client.digest)
       else res.write('data: changed\n\n')
     }
   })
   const vapi=createVapi(mode==='sandbox' || options.vapi?.fetchImpl ? options.vapi : {})
   function deskUpdate() {
-    for(const [res,client] of streams) if(client.channel==='desk') res.write('event: desk-update\ndata: changed\n\n')
+    for(const [res,client] of streams) if(client.channel==='desk'&&live(client)) res.write('event: desk-update\ndata: changed\n\n')
   }
   const call=calls(app.db,track,vapi,dir,deskUpdate)
   function changed(version,state) {
     for(const [res,client] of streams) if(client.channel==='desk') {
-      if(!auth.lookup(client.digest)) revoke(client.digest)
+      if(!live(client)) revoke(client.digest)
       else res.write('data: '+version+'\n\n')
     }
     call.cleanup()
@@ -38,7 +42,7 @@ export function portal({app,options,bytes,enqueue}) {
   const pulse=setInterval(()=>{
     call.cleanup()
     for(const [res,c] of streams) {
-      if(auth.lookup(c.digest)) res.write(': heartbeat\n\n')
+      if(live(c)) res.write(': heartbeat\n\n')
       else revoke(c.digest)
     }
   },15000)

@@ -23,11 +23,20 @@ async function fixture(t) {
     apiKey:'mock',assistantId:'mock',phoneNumberId:'mock',webhookSecret:'mock',fetchImpl:blocked
   }})
   const db = new DatabaseSync(join(dir,'rehearsal.sqlite'))
+  const effects = db.prepare(`SELECT
+    (SELECT count(*) FROM history) AS ledger,
+    (SELECT count(*) FROM buyer_calls) AS calls,
+    (SELECT count(*) FROM confirmations) AS codes,
+    (SELECT count(*) FROM commands) AS payments,
+    (SELECT count(*) FROM releases) AS releases`)
+  const baseline = effects.get()
   t.after(async()=>{
+    const afterReads = effects.get()
     db.close()
     await app.close()
     await rm(dir,{recursive:true,force:true,maxRetries:3})
     assert.equal(blocked.mock.callCount(),0)
+    assert.deepEqual(afterReads,baseline,'Tracker requests must leave calls, codes and payment records untouched')
   })
 
   async function request(user,path,body,status=200) {
@@ -222,4 +231,3 @@ test('account changes revoke the old stream and cookie without notifying other u
   assert.deepEqual(await messages(c),['data: changed','data: changed','data: signed-out'])
   assert.deepEqual(await messages(s),['data: signed-out'])
 })
-

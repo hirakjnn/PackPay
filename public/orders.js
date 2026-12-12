@@ -75,7 +75,7 @@ function render(kind,orders,expanded) {
       .map((o,i)=>row(o,i,expanded)).join('')
 }
 
-let viewer,stream,controller,retry
+let viewer,stream,controller,retry,poll
 let kind = new URLSearchParams(location.search).get('kind')==='sales' ? 'sales' : 'purchase'
 const listPath = k => k==='sales' ? '/orders?kind=sales' : '/orders'
 function select(k) {
@@ -96,6 +96,8 @@ function announce(text='') {
 function clear() {
   controller?.abort()
   clearTimeout(retry)
+  clearInterval(poll)
+  poll=null
   stream?.close()
   viewer=stream=controller=null
   account.textContent=''
@@ -109,7 +111,11 @@ function resetAccount() {
   if (!document.hidden) refresh()
 }
 function listen() {
-  if (stream || !window.EventSource) return
+  if (viewer?.pollSeconds || !window.EventSource) {
+    poll ??= setInterval(()=>refresh(),1000*(viewer?.pollSeconds||15))
+    return
+  }
+  if (stream) return
   const source=stream=new EventSource('/api/orders/events')
   source.onmessage=e=>{
     if (source!==stream) return

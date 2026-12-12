@@ -9,8 +9,8 @@ export async function deskCookie(url,dir,mode) {
 }
 if(import.meta.main) {
   const mode=process.argv.includes('--rehearsal')?'rehearsal':'sandbox'
-  const {dir}=config()
-  const url='http://localhost:'+(process.env.PORT || (mode==='sandbox'?4243:4242))
+  const {dir,port}=config()
+  const url='http://localhost:'+(mode==='sandbox' && !process.env.PORT && port===4242 && !process.env.PACKPAY_HOME ? 4243 : port)
   const page=await fetch(url+'/login').catch(()=>null)
   if(!page?.ok) throw Error('Start '+(mode==='sandbox'?'Sandbox':'Rehearsal')+'.cmd first.')
   const link=url+'/login#desk='+issueDesk(dir,mode)
