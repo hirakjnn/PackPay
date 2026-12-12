@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>PackPay</title>
+  <path fill="#f8f3df" d="M2 10 20 1l18 9v20l-18 9-18-9z"/>
+  <path stroke="#172e40" stroke-width="2.1" stroke-linejoin="round" d="m1 9 19 10 19-10M20 19v21"/>
+  <path fill="#172e40" d="M6 16.1 15.7 21v8.2l-6-3v4.1L6 28.5zm3.7 5v2.2l2.9 1.5v-2.2z" fill-rule="evenodd"/>
+  <path d="m9.2 4.9 19 9.6v7.4l3.6-1.8v-7.5l-19-9.5z" fill="#172e40"/>
+</svg>

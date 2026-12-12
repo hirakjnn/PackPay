@@ -1,0 +1,33 @@
+# Credentials and local process state
+.env
+.env.*
+*.env
+*.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+warehouse-key.json
+.stripe/
+secrets/
+data/
+*.sqlite*
+*.db*
+*.log
+*.pid
+*.har
+*.dump
+*.bak
+*.zip
+
+# Private documents, generated material and audit exports
+*.pdf
+blueprint.txt
+*audit*.json
+screenshots/
+artifacts/
+test-results/
+coverage/
+node_modules/
+Thumbs.db
+.DS_Store

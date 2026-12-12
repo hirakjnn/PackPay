@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PackPay · PO-1047</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/operations.css">
+  <link rel="stylesheet" href="/desktools.css">
+  <script type="module" src="/desktools.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#buyer"><img src="/mark.svg" alt="" width="34" height="34">PackPay</a>
+      <span class="descriptor">Export payments</span>
+      <div class="tools">
+        <a href="#operations" class="env" id="environment">Connecting…</a>
+        <button class="new-order" data-action="new" disabled>+ New order</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="order">
+      <div class="shipment">
+        <div class="eyebrow"><span id="order-kind">Purchase order</span> &nbsp; / &nbsp; <span id="po">—</span></div>
+        <h1 id="product">Order desk</h1>
+        <div class="route">Tiruppur, India <span aria-hidden="true">→</span> New York, US</div>
+      </div>
+      <div class="voyage" aria-hidden="true"></div>
+      <dl class="identity">
+        <div><dt>SKU</dt><dd id="sku">—</dd></div>
+        <div><dt>Lot</dt><dd id="lot">—</dd></div>
+        <div><dt>Seal</dt><dd id="seal">—</dd></div>
+      </dl>
+    </div>
+    <nav class="tabs" aria-label="Order views">
+      <a href="#buyer"><span>01</span>Buyer</a>
+      <a href="#forwarder"><span>02</span>Forwarder</a>
+      <a href="#exporter"><span>03</span>Exporter</a>
+      <a href="#dispatch"><span>04</span>Dispatch</a>
+      <a href="#verification">Verification</a>
+      <a href="#audit">Audit trail</a>
+      <a href="#operations">Operations</a>
+    </nav>
+    <div id="desktools"></div>
+    <div id="problem" role="alert" class="notice bad" hidden></div>
+    <div id="network" role="status" class="notice warn" hidden></div>
+    <div id="desk" class="stack">
+      <noscript>Enable JavaScript to open this purchase order.</noscript>
+      <section class="panel" role="status">Opening order records…</section>
+    </div>
+  </main>
+  <footer class="wrap row">
+    <span>PackPay &nbsp; / &nbsp; <span id="foot-po"></span> &nbsp; · &nbsp; All times IST</span>
+    <button class="link" data-action="reset" hidden>Reset rehearsal</button>
+    <span id="footnote"></span>
+  </footer>
+  <dialog id="confirmation" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <div class="actions">
+        <button value="confirm">Confirm</button>
+        <button class="link" value="keep" autofocus>Go back</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="new-order" aria-labelledby="order-title">
+    <form id="order-form" autocomplete="off">
+      <div class="row">
+        <h2 id="order-title">New order</h2>
+        <button type="button" class="link" data-action="dismiss">Cancel</button>
+      </div>
+      <p class="muted">Use fictional parties and shipment details. The buyer will confirm the terms before authorizing a card.</p>
+      <fieldset>
+        <legend>Shipment</legend>
+        <div class="fields"><label>Order type<select name="kind"><option value="purchase">Purchase order</option><option value="sales">Sales order</option></select></label>
+        <label>Ordered (kg)<input name="ordered" type="number" required min="0.001" max="10000" step="0.001"></label></div>
+        <div class="fields">
+          <label>Buyer<input name="buyer" required maxlength="100" placeholder="New York Apparel"></label>
+          <label>Exporter<input name="exporter" required maxlength="100" placeholder="Tiruppur Mills"></label>
+          <label>Order number<input name="po" required maxlength="40" placeholder="PO-1048"></label>
+          <label>Fabric<input name="product" required maxlength="100" placeholder="Cotton interlock"></label>
+        </div>
+        <div class="fields identifiers">
+          <label>SKU<input name="sku" required maxlength="40" placeholder="JER-225"></label>
+          <label>Lot<input name="lot" required maxlength="40" placeholder="LOT-10"></label>
+          <label>Seal<input name="seal" required maxlength="40" placeholder="SEAL-22"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Net weight and pricing</legend>
+        <div class="fields">
+          <label>Minimum (kg)<input type="number" min="0.001" max="10000" step="0.001" name="minKg" required placeholder="950"></label>
+          <label>Maximum (kg)<input type="number" min="0.001" max="10000" step="0.001" name="maxKg" required placeholder="1050"></label>
+          <label>Unit rate (USD/kg)<input type="number" min="0.01" step="0.01" name="rate" required placeholder="10.00"></label>
+          <label>Draft invoice (kg)<input type="number" min="0.001" max="10000" step="0.001" name="invoiceKg" required placeholder="1040"></label>
+        </div>
+      </fieldset>
+      <div class="row quotes" aria-live="polite">
+        <span>Invoice A &nbsp;<strong id="draft-total">—</strong></span>
+        <span>Authorization limit &nbsp;<strong id="ceiling">—</strong></span>
+      </div>
+      <div id="form-error" role="alert" class="notice bad" hidden></div>
+      <p class="fine">The current order will move to Operations. You can review its saved records there.</p>
+      <div class="actions"><button class="primary" type="submit">Save order</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

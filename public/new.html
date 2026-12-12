@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New order · PackPay</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/new.css">
+  <script type="module" src="/new.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="/orders"><img src="/mark.svg" alt="" width="34" height="34">PackPay</a>
+      <span class="descriptor">Export payments</span>
+      <span id="account"></span>
+      <a class="link" href="/orders">My Orders</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="order">
+      <div>
+        <p class="eyebrow">Order entry</p>
+        <h1>New order</h1>
+      </div>
+      <div class="voyage" aria-hidden="true"></div>
+    </div>
+    <noscript>Enable JavaScript to enter an order.</noscript>
+    <div id="loading" role="status">
+      <span id="message">Checking your account…</span>
+      <button type="button" id="retry" hidden>Try again</button>
+    </div>
+    <form class="layout" id="order-form" autocomplete="off" hidden>
+      <div class="panel paper">
+        <fieldset>
+          <legend>Order type</legend>
+          <div class="fields">
+            <label class="type"><input name="kind" type="radio" value="purchase" checked>Purchase order</label>
+            <label class="type"><input name="kind" type="radio" value="sales">Sales order</label>
+          </div>
+          <div class="fields">
+            <label><span id="buyer-label">Buyer (your company)</span><input name="buyer" required maxlength="100"></label>
+            <label><span id="exporter-label">Exporter (supplier)</span><input name="exporter" required maxlength="100"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Shipment</legend>
+          <div class="fields">
+            <label>Order number<input name="po" class="reference" required maxlength="40" spellcheck="false"></label>
+            <label>Product<input name="product" required maxlength="100"></label>
+          </div>
+          <div class="fields identifiers">
+            <label>SKU<input name="sku" class="reference" required maxlength="40" spellcheck="false"></label>
+            <label>Lot<input name="lot" class="reference" required maxlength="40" spellcheck="false"></label>
+            <label>Seal<input name="seal" class="reference" required maxlength="40" spellcheck="false"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Net weight and pricing</legend>
+          <p class="fine">Exclude packaging. Include applicable tax in the unit rate.</p>
+          <div class="fields">
+            <label>Ordered (kg)<input name="orderedKg" type="number" inputmode="decimal" min="0.001" max="10000" step="0.001" required></label>
+            <label>Unit rate (USD/kg)<input name="rate" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
+            <label>Minimum (kg)<input name="minKg" type="number" inputmode="decimal" min="0.001" max="10000" step="0.001" required></label>
+            <label>Maximum (kg)<input name="maxKg" type="number" inputmode="decimal" min="0.001" max="10000" step="0.001" required></label>
+            <label>Draft invoice (kg)<input name="invoiceKg" type="number" inputmode="decimal" min="0.001" max="10000" step="0.001" required></label>
+          </div>
+        </fieldset>
+      </div>
+      <aside aria-label="Order summary">
+        <div class="ledger" aria-live="polite">
+          <div class="amount"><small>Order value · USD</small><output id="order-value">—</output></div>
+          <dl class="pairs">
+            <div><dt>Draft invoice</dt><dd id="draft-total">—</dd></div>
+            <div><dt>Authorization limit</dt><dd id="ceiling">—</dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <p class="muted">Saving adds this order to My Orders. Payment authorization happens separately.</p>
+          <div id="form-error" role="alert" class="notice bad" hidden></div>
+          <div class="actions">
+            <button class="primary" id="save" type="submit">Save order</button>
+            <a href="/orders" class="link">Cancel</a>
+          </div>
+        </div>
+      </aside>
+    </form>
+  </main>
+</body>
+</html>

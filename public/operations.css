@@ -1,0 +1,65 @@
+.ops .ops-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.ops .ops-counts {
+  margin-block: 20px 14px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0,1fr));
+  border-block: 1px solid var(--line);
+}
+.ops .ops-counts > div { padding-block: 16px; }
+.ops .ops-counts strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 4px;
+}
+.ops .ops-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: var(--gap);
+}
+.ops .ops-select { width: min(360px,100%); }
+.ops .ops-list { max-height: 595px; overflow: auto; margin-top: 16px; }
+.ops .ops-list details { border-top: 1px solid #e2e5e3; padding: 10px 10px 10px 0; margin-top: 0; }
+.ops .ops-list summary small { display: block; font-weight: normal; margin: 4px 0 0 17px; }
+.ops .ops-list summary span { margin-right: 5px; color: var(--muted); }
+.ops .ops-block { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 16px; }
+.ops .ops-block p, .ops .ops-block dl, .ops .ops-block details { margin-top: 5px; }
+.ops .ops-block .pairs > div { padding-block: 5px; }
+.ops .pairs dt { flex-shrink: 0; }
+.ops .ops-inbox { margin-top: 16px; }
+.ops .ops-inbox > div {
+  display: grid;
+  grid-template-columns: 175px minmax(0,1fr) 100px 92px;
+  align-items: baseline;
+  column-gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.ops .ops-inbox > div:last-child { padding-bottom: 0; }
+.ops .ops-inbox code { display: block; margin-top: 4px; color: var(--muted); }
+.ops .ops-inbox > div > span:nth-child(3) { text-align: right; }
+.ops .ops-inbox .status { justify-self: end; }
+.ops .ops-empty { padding-top: 12px; border-top: 1px solid var(--line); }
+@media (max-width: 875px) {
+  .ops .ops-grid { grid-template-columns: minmax(0,1fr); }
+  .ops .ops-counts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .ops .ops-counts > div { padding-block: 10px; }
+  .ops .ops-inbox > div { grid-template-columns: minmax(0,1fr) auto; gap: 5px 12px; }
+  .ops .ops-inbox > div > div { grid-row: 2; grid-column: span 2; }
+  .ops .ops-inbox .status { grid-column: 2; grid-row: 1; }
+  .ops .ops-inbox > div > span:nth-child(3) { text-align: left; }
+}
+@media (max-width: 530px) {
+  .ops .ops-counts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ops .ops-counts strong { font-size: 21px; }
+  .ops .ops-select { width: 100%; }
+  .ops .pairs > div { flex-wrap: wrap; row-gap: 3px; }
+  .ops .pairs dd { text-align: left; }
+}

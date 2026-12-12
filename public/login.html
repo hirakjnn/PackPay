@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Sign in · PackPay</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/orders.css">
+  <link rel="stylesheet" href="/login.css">
+  <script type="module" src="/login.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <span class="brand"><img src="/mark.svg" alt="" width="34" height="34">PackPay</span>
+      <span class="descriptor">Export payments</span>
+    </div>
+  </header>
+  <main class="wrap entry">
+    <div class="illustration" aria-hidden="true">
+      <div class="waybill"><span>PackPay</span></div>
+      <div class="parcel">
+        <div class="carton">
+          <div class="carton-lid"></div>
+          <div class="carton-front"><i></i></div>
+          <div class="carton-side"><img src="/mark.svg" alt=""></div>
+        </div>
+      </div>
+    </div>
+    <section class="panel entry-sheet">
+      <noscript>Enable JavaScript to continue.</noscript>
+      <h1>Sign in</h1>
+      <p class="lead" id="description">View your purchase and sales orders.</p>
+      <p class="notice bad" id="error" role="alert" hidden></p>
+      <div id="access">
+        <form id="auth" method="post">
+          <label hidden>Full name<input name="name" maxlength="80" autocomplete="name" disabled></label>
+          <label>Username or email<input name="login" pattern="[A-Za-z0-9._@+\-]{3,100}" title="Use 3–100 letters, numbers, periods, underscores, @, + or hyphens." minlength="3" maxlength="100" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+          <label>Password<input type="password" name="password" minlength="10" maxlength="256" autocomplete="current-password" required></label>
+          <p class="fine" id="password-hint" hidden>Use at least 10 characters.</p>
+          <button class="primary" id="submit" type="submit">Sign in</button>
+          <button id="intake" type="submit" value="/new">Sign in to create an order</button>
+        </form>
+        <div class="secondary"><span id="prompt">New to PackPay?</span> <button class="link" id="switch" type="button">Create account</button></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

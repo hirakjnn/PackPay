@@ -1,0 +1,16 @@
+{
+  "scope": "Separate hosted Checkout test, not a shipment clearance",
+  "source": "Stripe connector · GET /v1/checkout/sessions/{id}",
+  "observedAt": "2026-12-12T06:48:13.948Z",
+  "idEnding": "tkOjRul1",
+  "accountEnding": "sXxw",
+  "livemode": false,
+  "po": "PO-1047",
+  "status": "open",
+  "paymentStatus": "unpaid",
+  "currency": "usd",
+  "amountTotal": 1050000,
+  "requestedCaptureMethod": "manual",
+  "automaticTax": true,
+  "nyTaxabilityReason": "not_collecting"
+}

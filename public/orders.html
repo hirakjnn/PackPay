@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Orders · PackPay</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/orders.css">
+  <script type="module" src="/orders.js"></script>
+</head>
+<body>
+  <header class="tracker-head">
+    <div class="mast">
+      <div class="wrap bar">
+        <span class="brand"><img src="/mark.svg" alt="" width="34" height="34">PackPay</span>
+        <span class="descriptor">Export payments</span>
+        <span id="account"></span>
+        <button type="button" class="link" id="logout">Sign out</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="order">
+        <h1>My Orders</h1>
+        <div class="parcel" aria-hidden="true">
+          <div class="carton">
+            <div class="carton-lid"></div>
+            <div class="carton-front"><i></i></div>
+            <div class="carton-side"><img src="/mark.svg" alt=""></div>
+          </div>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Order type" class="tabs">
+        <button role="tab" id="purchase" aria-controls="orders" aria-selected="true">Purchase Orders</button>
+        <button role="tab" id="sales" aria-controls="orders" aria-selected="false" tabindex="-1">Sales Orders</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to see your orders.</noscript>
+    <p id="message" role="status" hidden></p>
+    <section id="orders" role="tabpanel" aria-labelledby="purchase" aria-busy="true">
+      <p class="muted">Loading orders…</p>
+    </section>
+  </main>
+</body>
+</html>

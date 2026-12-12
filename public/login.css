@@ -1,0 +1,28 @@
+.entry { display: flex; justify-content: center; align-items: center; gap: 10%; min-height: calc(100svh - 64px); padding: 38px 0 68px; }
+.entry-sheet { width: min(420px,100%); padding: clamp(20px,4vw,36px); border-top: 3px solid var(--green); box-shadow: 0 3px #fafaf8, 0 4px #cbd0ca, 0 7px #f4f3ed, 0 8px #d4d8d3, 0 19px 28px #182f410e; }
+.entry-sheet h1 { font-size: clamp(30px,3vw,36px); }
+.entry-sheet label { display: block; }
+.entry-sheet label:not([hidden])+label, #confirmation { margin-top: 15px; }
+.entry-sheet input:not([type="checkbox"]) { font-size: 16px; min-height: 43px; }
+.entry-sheet .fine { margin-top: 5px; }
+.entry-sheet button[type="submit"] { width: 100%; min-height: 44px; margin-top: 10px; }
+.entry-sheet button.primary { margin-top: 22px; box-shadow: inset 0 1px #ffffff26, 0 2px var(--green-deep); }
+.entry-sheet .secondary { border-top: 1px solid var(--line); padding-top: 15px; margin-top: 22px; text-align: center; font-size: 14px; }
+.entry-sheet [name="code"] { font-family: var(--mono); letter-spacing: .35em; }
+.illustration { position: relative; width: 300px; height: 300px; }
+.illustration .parcel { font-size: 180px; margin: 0; position: absolute; bottom: 12px; right: 15px; }
+.illustration .carton-front i::after { background-size: auto; background-image: repeating-linear-gradient(90deg,#233b47 0 4px, transparent 4px 6px,#233b47 6px 8px,transparent 8px 11px); }
+.illustration .carton-front i::before { background-image: repeating-linear-gradient(#637079 0 2px,transparent 2px .04em); }
+.waybill { position: absolute; top: 0; left: 0; width: 58%; height: 76%; transform: rotate(-13deg) skewY(-4deg); border: 1px solid #c6cfcf; border-radius: 2px; box-shadow: -4px 4px #f5f6f0,-5px 5px #cad0c9,-9px 9px #fafaf7,-10px 10px #d0d2cc,-13px 20px 19px #182f4117; background: #fefefa; color: var(--navy); padding: 14px; font: bold 19px var(--serif); letter-spacing: -.04em; }
+.waybill::before, .waybill::after { content: ""; position: absolute; left: 14px; }
+.waybill::before { inset: 50px 16px 40px; border-top: 6px solid #52766f; background: repeating-linear-gradient(transparent 0 14px, #d6dedc 14px 15px); }
+.waybill::after { bottom: 14px; height: 15px; width: 62%; background: repeating-linear-gradient(90deg,#596871 0 2px, transparent 2px 3px,#596871 3px 4px,transparent 4px 6px); }
+@media (max-width: 830px) {
+  .entry { flex-direction: column; padding-block: 18px 38px; }
+  .illustration { width: 120px; height: 86px; margin-bottom: 13px; }
+  .waybill { display: none; }
+  .illustration .parcel { font-size: 72px; right: 24px; bottom: 0; }
+}
+@media (max-height: 680px) and (max-width: 830px) {
+  .illustration { display: none; }
+}
